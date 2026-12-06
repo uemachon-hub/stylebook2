@@ -1,0 +1,3396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>men's joy Style Book</title>
+<style>
+  :root {
+    --bg: #0e1014;
+    --bg-elev: #161920;
+    --bg-card: #1c2029;
+    --bg-input: #12151b;
+    --border: #2a303d;
+    --border-strong: #3c4456;
+    --text: #f3f5f8;
+    --text-sub: #a3adbe;
+    --text-muted: #707b8f;
+    --accent: #d8b56b;
+    --accent-soft: rgba(216, 181, 107, 0.16);
+    --accent-text: #14120c;
+    --danger: #e25c5c;
+    --danger-soft: rgba(226, 92, 92, 0.15);
+    --success: #4cc38a;
+    --success-soft: rgba(76, 195, 138, 0.16);
+    --info: #5ea3f5;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.5;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    padding: 10px 12px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+  }
+
+  /* Header */
+  .app-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(14, 16, 20, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+
+  .header-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #e5c782, #a88339);
+    color: #15120b;
+    font-weight: 800;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--text-sub);
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-sub);
+  }
+
+  .sync-pill.cloud {
+    border-color: rgba(76, 195, 138, 0.45);
+    background: var(--success-soft);
+    color: #8ee5bc;
+  }
+
+  .sync-pill.syncing {
+    border-color: rgba(94, 163, 245, 0.45);
+    background: rgba(94, 163, 245, 0.16);
+    color: #9dc8ff;
+  }
+
+  .sync-pill.error {
+    border-color: rgba(226, 92, 92, 0.5);
+    background: var(--danger-soft);
+    color: #f49b9b;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .btn-primary:hover {
+    background: #e5c682;
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--border-strong);
+    background: #232834;
+  }
+
+  .btn-client-active {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-danger {
+    background: var(--danger-soft);
+    border: 1px solid rgba(226, 92, 92, 0.45);
+    color: #ff9c9c;
+  }
+
+  .btn-icon {
+    min-width: 44px;
+    padding: 0 10px;
+  }
+
+  /* Client Mode Banner & Restrictions */
+  body.client-mode .staff-only {
+    display: none !important;
+  }
+
+  .client-banner {
+    display: none;
+    background: linear-gradient(90deg, rgba(216, 181, 107, 0.14), rgba(216, 181, 107, 0.04));
+    border-bottom: 1px solid rgba(216, 181, 107, 0.35);
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--accent);
+    text-align: center;
+    letter-spacing: 0.04em;
+  }
+
+  body.client-mode .client-banner {
+    display: block;
+  }
+
+  /* Main container */
+  .main-wrap {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 14px 14px calc(32px + var(--safe-bottom));
+  }
+
+  /* Search & Filter Panel */
+  .filter-panel {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .search-input-wrap {
+    position: relative;
+  }
+
+  .search-input-wrap input {
+    padding-left: 38px;
+    padding-right: 38px;
+    min-height: 44px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+    font-size: 16px;
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--text-sub);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .search-clear.visible {
+    display: inline-flex;
+  }
+
+  .filter-selects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .filter-selects select {
+    width: auto;
+    min-width: 130px;
+    min-height: 40px;
+    padding: 6px 10px;
+    font-size: 14px;
+    flex: 1 1 130px;
+    max-width: 220px;
+  }
+
+  .mode-toggle-chip {
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-input);
+    font-size: 13px;
+    color: var(--text-sub);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mode-toggle-chip.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .tag-bar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-sub);
+  }
+
+  .tag-chips-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tag-chips-scroll.expanded {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .tag-chip {
+    flex-shrink: 0;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-sub);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+
+  .tag-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .tag-chip.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  .tag-chip .tag-count {
+    font-size: 11px;
+    opacity: 0.75;
+  }
+
+  /* Summary bar */
+  .results-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: var(--text-sub);
+    flex-wrap: wrap;
+  }
+
+  .active-filters {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .reset-link {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+  }
+
+  /* Style Grid (Catalog) */
+  .style-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .style-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .style-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .style-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  .style-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .style-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #101319;
+    overflow: hidden;
+  }
+
+  .card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.28s ease;
+  }
+
+  .style-card:hover .card-media img {
+    transform: scale(1.03);
+  }
+
+  .card-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    gap: 6px;
+  }
+
+  .card-badges-top {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+    pointer-events: none;
+  }
+
+  .bleach-badge {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(14, 16, 20, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f3f5f8;
+  }
+
+  .bleach-badge.has-bleach {
+    border-color: rgba(216, 181, 107, 0.65);
+    color: #f5d896;
+  }
+
+  .photo-count-badge {
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(14, 16, 20, 0.78);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .card-body {
+    padding: 10px 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-staff {
+    font-size: 12px;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 2px;
+  }
+
+  .card-tag-mini {
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 2px 6px;
+    border-radius: 5px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Empty State */
+  .empty-state {
+    text-align: center;
+    padding: 56px 20px;
+    background: var(--bg-elev);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--text-sub);
+  }
+
+  .empty-state h3 {
+    margin: 10px 0 6px;
+    color: var(--text);
+    font-size: 17px;
+  }
+
+  .empty-state p {
+    margin: 0 0 18px;
+    font-size: 14px;
+  }
+
+  /* Modal Base */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(6, 8, 12, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 680px;
+    max-height: calc(100dvh - 24px);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-sheet.detail-sheet {
+    max-width: 1040px;
+  }
+
+  .modal-header {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .modal-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .modal-body {
+    padding: 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    flex: 1;
+  }
+
+  .modal-footer {
+    padding: 12px 16px calc(12px + var(--safe-bottom));
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  /* Detail Book Layout */
+  .book-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 820px) {
+    .book-layout {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: start;
+    }
+  }
+
+  .gallery-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    max-height: 68dvh;
+    background: #0a0c10;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    user-select: none;
+    touch-action: pan-y;
+  }
+
+  .gallery-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .gallery-nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(14, 16, 20, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gallery-nav-btn.prev { left: 10px; }
+  .gallery-nav-btn.next { right: 10px; }
+
+  .gallery-counter {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(14, 16, 20, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .gallery-zoom-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(14, 16, 20, 0.72);
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    color: var(--text-sub);
+    pointer-events: none;
+  }
+
+  .thumb-strip {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .thumb-btn {
+    width: 64px;
+    height: 82px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid transparent;
+    flex-shrink: 0;
+    opacity: 0.65;
+    background: #0a0c10;
+    transition: opacity 0.15s, border-color 0.15s;
+  }
+
+  .thumb-btn.active {
+    border-color: var(--accent);
+    opacity: 1;
+  }
+
+  .thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .detail-style-name {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 0;
+  }
+
+  .detail-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .meta-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+  }
+
+  .meta-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .meta-value {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .meta-value.accent {
+    color: var(--accent);
+  }
+
+  .detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .detail-tag-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(216, 181, 107, 0.35);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .memo-box {
+    background: rgba(94, 163, 245, 0.08);
+    border: 1px solid rgba(94, 163, 245, 0.3);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+  }
+
+  .memo-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #9dc8ff;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .memo-box-text {
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+  }
+
+  .book-pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(0, 0, 0, 0.96);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 85dvh;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Form styles */
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+
+  .form-label .req {
+    color: var(--accent);
+    font-size: 11px;
+    margin-left: 6px;
+  }
+
+  .form-help {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+
+  .upload-drop {
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-input);
+    padding: 18px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .upload-drop:hover {
+    border-color: var(--accent);
+    background: rgba(216, 181, 107, 0.06);
+  }
+
+  .upload-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 480px) {
+    .upload-preview-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .preview-item {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .preview-item.is-cover {
+    border-color: var(--accent);
+  }
+
+  .preview-thumb {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+    background: #0c0e12;
+  }
+
+  .cover-tag {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  .preview-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px;
+    gap: 4px;
+    background: var(--bg-elev);
+  }
+
+  .mini-btn {
+    min-height: 32px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-sub);
+    flex: 1;
+  }
+
+  .mini-btn.del {
+    color: #ff9c9c;
+    border-color: rgba(226, 92, 92, 0.35);
+    flex: 0 0 auto;
+  }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .select-pill {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-sub);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .select-pill.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .tag-editor-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .editable-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(216, 181, 107, 0.5);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .editable-tag button {
+    color: var(--accent);
+    font-size: 15px;
+    line-height: 1;
+    width: 20px;
+    height: 20px;
+  }
+
+  .tag-input-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .preset-section-title {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 10px 0 6px;
+  }
+
+  .staff-quick-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .quick-chip {
+    min-height: 34px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+    font-size: 12px;
+  }
+
+  .quick-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Settings */
+  .settings-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+
+  .settings-section h4 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: var(--accent);
+  }
+
+  .inline-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .share-url-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    word-break: break-all;
+    resize: none;
+    background: #0c0e13;
+    color: #d8e2f3;
+  }
+
+  .checkbox-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0;
+  }
+
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--text);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .checkbox-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+  }
+
+  .share-warn {
+    display: none;
+    margin-bottom: 10px;
+    padding: 9px 11px;
+    border-radius: var(--radius-sm);
+    background: rgba(216, 181, 107, 0.12);
+    border: 1px solid rgba(216, 181, 107, 0.4);
+    color: #f3d58e;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .share-warn.visible {
+    display: block;
+  }
+
+  .btn-line {
+    background: #06c755;
+    color: #ffffff;
+  }
+
+  .btn-line:hover {
+    background: #05b34c;
+  }
+
+  /* Toast & Loading */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + var(--safe-bottom));
+    transform: translateX(-50%) translateY(20px);
+    background: #222733;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    max-width: 92vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .toast.success { border-color: var(--success); color: #9af0c6; }
+  .toast.error { border-color: var(--danger); color: #ffa4a4; }
+
+  .loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 150;
+    background: rgba(10, 12, 16, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .loading-overlay.open {
+    display: flex;
+  }
+
+  .spinner {
+    width: 38px;
+    height: 38px;
+    border: 3px solid rgba(255, 255, 255, 0.16);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" id="brandMark">MJ</div>
+      <div class="brand-text">
+        <div class="brand-title" id="brandTitle">men's joy Style Book</div>
+        <div class="brand-sub-row">
+          <span id="brandSub">HAIR CATALOG</span>
+          <span class="sync-pill" id="syncBadge">💾 ローカル保存</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-secondary btn-icon staff-only" id="btnSyncNow" title="クラウドから最新を取得">↻</button>
+      <button type="button" class="btn btn-secondary" id="btnClientMode">👁 お客様モード</button>
+      <button type="button" class="btn btn-secondary btn-icon staff-only" id="btnOpenSettings" title="設定・GAS連携・バックアップ">⚙</button>
+      <button type="button" class="btn btn-primary staff-only" id="btnOpenForm">＋ スタイル登録</button>
+    </div>
+  </div>
+</header>
+
+<div class="client-banner" id="clientBanner">
+  お客様閲覧モード表示中（薬剤メモ・編集機能を非表示にしています）
+</div>
+
+<main class="main-wrap">
+  <section class="filter-panel" aria-label="検索とタグ絞り込み">
+    <div class="search-row">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" placeholder="スタイル名・担当・#タグで検索..." autocomplete="off">
+        <button type="button" class="search-clear" id="btnClearSearch" aria-label="検索クリア">✕</button>
+      </div>
+      <button type="button" class="btn btn-secondary" id="btnResetFilters">リセット</button>
+    </div>
+
+    <div class="filter-selects">
+      <select id="filterStaff" aria-label="担当スタッフ絞り込み">
+        <option value="">担当：すべて</option>
+      </select>
+      <select id="filterBleach" aria-label="ブリーチ回数絞り込み">
+        <option value="">ブリーチ：すべて</option>
+        <option value="なし">ブリーチなし</option>
+        <option value="1回">ブリーチ 1回</option>
+        <option value="2回">ブリーチ 2回</option>
+        <option value="3回以上">ブリーチ 3回以上</option>
+        <option value="__any__">ブリーチあり（すべて）</option>
+      </select>
+      <button type="button" class="mode-toggle-chip" id="btnTagMatchMode" title="複数タグ選択時の絞り込み条件">
+        複数タグ：すべて含む (AND)
+      </button>
+    </div>
+
+    <div>
+      <div class="tag-bar-header">
+        <span>#タグで絞り込み（複数タップ可）</span>
+        <button type="button" class="reset-link" id="btnToggleTagExpand" style="background:none; padding:2px 4px;">すべて展開 ▾</button>
+      </div>
+      <div class="tag-chips-scroll" id="tagBar"></div>
+    </div>
+  </section>
+
+  <div class="results-bar">
+    <div id="resultsCount">0件のスタイル</div>
+    <div class="active-filters" id="activeFilters"></div>
+  </div>
+
+  <section id="styleGrid" class="style-grid" aria-label="スタイル一覧"></section>
+
+  <div id="emptyState" class="empty-state" style="display:none;">
+    <div style="font-size:36px;">📖</div>
+    <h3 id="emptyTitle">まだスタイルが登録されていません</h3>
+    <p id="emptyDesc">「＋ スタイル登録」から写真と #タグ を追加して、お店専用のスタイルブックを作りましょう。</p>
+    <button type="button" class="btn btn-primary staff-only" id="btnEmptyAdd">＋ 最初のスタイルを登録する</button>
+  </div>
+</main>
+
+<!-- 詳細モーダル（電子ブックビュー） -->
+<div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailHeaderTitle">
+  <div class="modal-sheet detail-sheet">
+    <div class="modal-header">
+      <h2 class="modal-title" id="detailHeaderTitle">スタイル詳細</h2>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <button type="button" class="btn btn-secondary staff-only" id="btnDetailEdit" style="min-height:38px; padding:0 12px; font-size:13px;">編集</button>
+        <button type="button" class="btn btn-danger staff-only" id="btnDetailDelete" style="min-height:38px; padding:0 12px; font-size:13px;">削除</button>
+        <button type="button" class="btn btn-secondary btn-icon" id="btnCloseDetail" style="min-height:38px; min-width:38px;">✕</button>
+      </div>
+    </div>
+
+    <div class="modal-body">
+      <div class="book-layout">
+        <div>
+          <div class="gallery-stage" id="galleryStage">
+            <img id="detailMainImg" src="" alt="スタイル写真">
+            <button type="button" class="gallery-nav-btn prev" id="btnGalleryPrev" aria-label="前の写真">‹</button>
+            <button type="button" class="gallery-nav-btn next" id="btnGalleryNext" aria-label="次の写真">›</button>
+            <div class="gallery-zoom-hint">タップで拡大・左右スワイプ可</div>
+            <div class="gallery-counter" id="galleryCounter">1 / 1</div>
+          </div>
+          <div class="thumb-strip" id="detailThumbStrip"></div>
+        </div>
+
+        <div class="detail-info">
+          <h3 class="detail-style-name" id="detailStyleName"></h3>
+
+          <div class="detail-meta-grid">
+            <div class="meta-box">
+              <div class="meta-label">担当スタッフ</div>
+              <div class="meta-value" id="detailStaff">-</div>
+            </div>
+            <div class="meta-box">
+              <div class="meta-label">ブリーチ回数目安</div>
+              <div class="meta-value accent" id="detailBleach">なし</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="meta-label" style="margin-bottom:6px;">#タグ（タップで同じタグを検索）</div>
+            <div class="detail-tags" id="detailTags"></div>
+          </div>
+
+          <div class="memo-box staff-only" id="detailMemoWrap">
+            <div class="memo-box-title">
+              <span>🧪 薬剤・施術メモ（スタッフ専用）</span>
+              <span style="font-size:11px; opacity:0.8;">お客様モードで非表示</span>
+            </div>
+            <div class="memo-box-text" id="detailMemo"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <div class="book-pager">
+        <button type="button" class="btn btn-secondary" id="btnPrevStyle">◀ 前のスタイル</button>
+        <span id="detailBookPos" style="font-size:13px; color:var(--text-sub);">1 / 1</span>
+        <button type="button" class="btn btn-secondary" id="btnNextStyle">次のスタイル ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ライトボックス（写真拡大） -->
+<div class="lightbox" id="lightbox">
+  <button type="button" class="lightbox-close" id="btnCloseLightbox" aria-label="閉じる">✕</button>
+  <img id="lightboxImg" src="" alt="拡大写真">
+  <div style="margin-top:12px; display:flex; align-items:center; gap:14px;">
+    <button type="button" class="btn btn-secondary" id="btnLightboxPrev">‹ 前の写真</button>
+    <span id="lightboxCounter" style="font-size:13px; color:#ccc;">1 / 1</span>
+    <button type="button" class="btn btn-secondary" id="btnLightboxNext">次の写真 ›</button>
+  </div>
+</div>
+
+<!-- 登録・編集モーダル -->
+<div class="modal-backdrop" id="formModal" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2 class="modal-title" id="formModalTitle">スタイル登録</h2>
+      <button type="button" class="btn btn-secondary btn-icon" id="btnCloseForm" style="min-height:38px; min-width:38px;">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <form id="styleForm" novalidate>
+        <input type="hidden" id="editId" value="">
+
+        <div class="form-group">
+          <label class="form-label">
+            <span>スタイル写真（複数枚OK・最大6枚）<span class="req">必須</span></span>
+            <span id="photoLimitText" style="font-size:12px; color:var(--text-sub);">0 / 6枚</span>
+          </label>
+          <div class="upload-drop" id="uploadDropArea">
+            <div style="font-size:24px; margin-bottom:4px;">📷</div>
+            <div style="font-weight:700; font-size:14px;">タップして写真を選択（複数選択可）</div>
+            <div class="form-help">アップロード時に自動で軽量圧縮（長辺1080px）されます。1枚目が表紙になります。</div>
+          </div>
+          <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none;">
+          <div class="upload-preview-grid" id="uploadPreviewGrid"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputStyleName">
+            <span>スタイル名<span class="req">必須</span></span>
+          </label>
+          <input type="text" id="inputStyleName" placeholder="例：波巻きセンターパート / 曲がる縮毛×ミルクティー" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inputStaff">
+            <span>担当スタッフ<span class="req">必須</span></span>
+          </label>
+          <input type="text" id="inputStaff" placeholder="例：植松" required>
+          <div class="staff-quick-list" id="staffQuickList"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span>ブリーチ回数</span>
+          </label>
+          <div class="pill-group" id="bleachPills">
+            <button type="button" class="select-pill active" data-bleach="なし">なし</button>
+            <button type="button" class="select-pill" data-bleach="1回">1回</button>
+            <button type="button" class="select-pill" data-bleach="2回">2回</button>
+            <button type="button" class="select-pill" data-bleach="3回以上">3回以上</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span>#タグ付け（検索用）</span>
+          </label>
+          <div class="tag-editor-box" id="selectedFormTags"></div>
+          <div class="tag-input-row">
+            <input type="text" id="inputCustomTag" placeholder="自由タグを入力（例：ミルクティー）">
+            <button type="button" class="btn btn-secondary" id="btnAddCustomTag">追加</button>
+          </div>
+          <div class="form-help">「#」は自動で付きます。下の定番タグをタップしてON/OFFできます。</div>
+
+          <div class="preset-section-title">定番タグ（タップで選択）</div>
+          <div class="pill-group" id="presetTagPills"></div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="inputMemo">
+            <span>薬剤・施術メモ（任意・スタッフ用）</span>
+          </label>
+          <textarea id="inputMemo" rows="3" placeholder="例：アレス2倍 25分 → オンカラー 10アッシュ＋バイオレット5%（お客様モード時は非表示）"></textarea>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="btnCancelForm">キャンセル</button>
+      <button type="button" class="btn btn-primary" id="btnSaveStyle">保存する</button>
+    </div>
+  </div>
+</div>
+
+<!-- 設定・GAS連携・バックアップモーダル -->
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2 class="modal-title" id="settingsModalTitle">設定・GASクラウド連携</h2>
+      <button type="button" class="btn btn-secondary btn-icon" id="btnCloseSettings" style="min-height:38px; min-width:38px;">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="settings-section">
+        <h4>☁️ GAS（Googleドライブ＆スプレッドシート）連携</h4>
+        <div class="form-group">
+          <label class="form-label" for="setGasUrl"><span>GAS ウェブアプリURL</span></label>
+          <input type="url" id="setGasUrl" placeholder="https://script.google.com/macros/s/xxxxx/exec">
+          <div class="form-help">空欄のときは端末内（IndexedDB）に保存されます。URLを設定すると全スタッフと自動同期されます。</div>
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <label class="form-label" for="setApiToken"><span>APIトークン（GAS側で設定した場合のみ）</span></label>
+          <input type="text" id="setApiToken" placeholder="任意（通常は空欄）">
+        </div>
+        <div class="inline-actions">
+          <button type="button" class="btn btn-secondary" id="btnTestGas">接続テスト</button>
+          <button type="button" class="btn btn-secondary" id="btnForceSync">今すぐ同期</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h4>🔗 スタッフ共有用URL（開くだけで自動連携）</h4>
+        <p class="form-help" style="margin-top:0; margin-bottom:10px;">
+          下のURLをスタッフへ送ると、開いた瞬間にGAS連携や定番タグが自動セットされます（手入力不要）。
+        </p>
+
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label" for="setShareBaseUrl"><span>アプリの公開URL（自動取得）</span></label>
+          <input type="url" id="setShareBaseUrl" placeholder="https://ユーザー名.github.io/リポジトリ名/">
+          <div class="form-help">GitHub Pages等で開いていれば自動で入ります。ローカルで開いている場合は公開URLを入力してください。</div>
+        </div>
+
+        <div class="checkbox-list">
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkShareIncludePresets" checked>
+            <span>タイトル・定番タグ・スタッフ候補・パスコードも一緒に引き継ぐ</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="chkShareClientMode">
+            <span>開いた瞬間から「お客様モード」にする（店頭iPad配布用）</span>
+          </label>
+        </div>
+
+        <div class="share-warn" id="shareUrlWarn"></div>
+
+        <div class="form-group" style="margin-bottom:8px;">
+          <label class="form-label" for="shareUrlOutput">
+            <span>発行されたスタッフ共有用URL</span>
+            <span id="shareUrlLen" style="font-size:11px; color:var(--text-muted);"></span>
+          </label>
+          <textarea id="shareUrlOutput" class="share-url-box" rows="3" readonly placeholder="上の「GAS ウェブアプリURL」を入力するとここに共有用URLが自動生成されます"></textarea>
+        </div>
+
+        <div class="inline-actions">
+          <button type="button" class="btn btn-primary" id="btnCopyShareUrl">📋 共有URLをコピー</button>
+          <button type="button" class="btn btn-line" id="btnShareLine">💬 LINEで送る</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h4>🏷️ サロン設定・定番タグ・スタッフ候補</h4>
+        <div class="form-group">
+          <label class="form-label" for="setSalonTitle"><span>アプリタイトル</span></label>
+          <input type="text" id="setSalonTitle" placeholder="men's joy Style Book">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="setStaffPresets"><span>担当スタッフ候補（カンマまたは改行区切り）</span></label>
+          <textarea id="setStaffPresets" rows="2" placeholder="例：植松, 田中, 佐藤"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="setTagPresets"><span>定番 #タグ一覧（カンマまたは改行区切り）</span></label>
+          <textarea id="setTagPresets" rows="4"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="setClientPasscode"><span>お客様モード解除パスコード（任意）</span></label>
+          <input type="text" id="setClientPasscode" inputmode="numeric" placeholder="空欄ならワンタップ解除（例：1234）">
+        </div>
+      </div>
+
+      <div class="settings-section" style="margin-bottom:0;">
+        <h4>💾 JSONバックアップ（書き出し・読み込み）</h4>
+        <p class="form-help" style="margin-top:0; margin-bottom:10px;">
+          端末移行や万が一の控えとして、現在読み込まれている全スタイルデータをJSONファイルで保存・復元できます。
+        </p>
+        <div class="inline-actions">
+          <button type="button" class="btn btn-secondary" id="btnExportJson">JSON書き出し</button>
+          <button type="button" class="btn btn-secondary" id="btnImportJson">JSON読み込み</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;">
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" id="btnCancelSettings">閉じる</button>
+      <button type="button" class="btn btn-primary" id="btnSaveSettings">設定を保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- ローディング -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div id="loadingText">処理中...</div>
+</div>
+
+<!-- トースト -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* =========================================================
+   * ▼ 全スタッフ共通で使う場合はここにGASのURLを貼ってからGitHub Pagesへ公開
+   * ========================================================= */
+  const DEFAULT_GAS_URL = '';
+  const DEFAULT_API_TOKEN = '';
+
+  const SETTINGS_KEY = 'mensjoy_stylebook_settings_v1';
+  const DB_NAME = 'mensjoy_stylebook_db_v1';
+  const DB_VERSION = 1;
+  const STORE_NAME = 'styles';
+  const MAX_PHOTOS = 6;
+
+  const DEFAULT_PRESET_TAGS = [
+    '#波巻きパーマ', '#ツイスパ', '#スペインカール', '#フェザーパーマ', '#ニュアンスパーマ',
+    '#曲がる縮毛矯正', '#センターパート', '#マッシュ', '#ウルフ', '#短髪', '#フェード',
+    '#ブリーチあり', '#ハイトーン', '#ミルクティー', '#ハイライト', '#メッシュ',
+    '#白髪ぼかし', '#暗髪', '#校則OK', '#ビジネス'
+  ];
+
+  const DEFAULT_SETTINGS = {
+    gasUrl: DEFAULT_GAS_URL,
+    apiToken: DEFAULT_API_TOKEN,
+    salonTitle: "men's joy Style Book",
+    staffPresets: [],
+    tagPresets: DEFAULT_PRESET_TAGS.slice(),
+    clientPasscode: '',
+    clientMode: false,
+    shareBaseUrl: ''
+  };
+
+  /* =========================================================
+   * State
+   * ========================================================= */
+  let settings = loadSettings();
+  let allStyles = [];
+  let filteredStyles = [];
+
+  const filterState = {
+    query: '',
+    staff: '',
+    bleach: '',
+    tags: [],
+    tagMode: 'AND', // 'AND' | 'OR'
+    tagBarExpanded: false
+  };
+
+  const detailState = {
+    styleId: null,
+    photoIndex: 0
+  };
+
+  // フォーム編集中の一時データ
+  // formPhotos: [{ fileId?: string, url?: string, dataUrl?: string, sizeKB?: number }]
+  let formPhotos = [];
+  let formTags = [];
+  let formBleach = 'なし';
+
+  let toastTimer = null;
+
+  /* =========================================================
+   * Utilities
+   * ========================================================= */
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function normalizeTag(raw) {
+    let s = String(raw || '').trim();
+    if (!s) return '';
+    s = s.replace(/^[＃#]+/, '').replace(/\s+/g, '');
+    if (!s) return '';
+    return '#' + s;
+  }
+
+  function uniqueList(arr) {
+    const out = [];
+    const seen = new Set();
+    for (let i = 0; i < arr.length; i++) {
+      const v = arr[i];
+      if (!v || seen.has(v)) continue;
+      seen.add(v);
+      out.push(v);
+    }
+    return out;
+  }
+
+  function showToast(msg, type) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = 'toast show' + (type ? ' ' + type : '');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      el.classList.remove('show');
+    }, 2800);
+  }
+
+  function setLoading(open, text) {
+    const el = $('loadingOverlay');
+    if (text) $('loadingText').textContent = text;
+    if (open) el.classList.add('open');
+    else el.classList.remove('open');
+  }
+
+  function setSyncBadge(mode, label) {
+    const el = $('syncBadge');
+    el.className = 'sync-pill' + (mode ? ' ' + mode : '');
+    el.textContent = label;
+  }
+
+  function getActiveGasUrl() {
+    return String(settings.gasUrl || DEFAULT_GAS_URL || '').trim();
+  }
+
+  function getActiveApiToken() {
+    return String(settings.apiToken || DEFAULT_API_TOKEN || '').trim();
+  }
+
+  function getImageSrc(imgObj) {
+    if (!imgObj) return '';
+    if (typeof imgObj === 'string') return imgObj;
+    return imgObj.dataUrl || imgObj.url || '';
+  }
+
+  // Googleドライブ画像の表示失敗時に別URL形式へ自動フォールバック
+  function handleDriveImgError(imgEl) {
+    const fid = imgEl.getAttribute('data-fileid') || '';
+    if (!fid) return;
+    const step = parseInt(imgEl.getAttribute('data-fallback-step') || '0', 10);
+    if (step === 0) {
+      imgEl.setAttribute('data-fallback-step', '1');
+      imgEl.src = 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(fid) + '=w1200';
+    } else if (step === 1) {
+      imgEl.setAttribute('data-fallback-step', '2');
+      imgEl.src = 'https://drive.google.com/uc?export=view&id=' + encodeURIComponent(fid);
+    }
+  }
+  window.__handleDriveImgError = handleDriveImgError;
+
+  /* =========================================================
+   * Settings Persistence (localStorage)
+   * ========================================================= */
+  function loadSettings() {
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      if (!raw) return Object.assign({}, DEFAULT_SETTINGS);
+      const parsed = JSON.parse(raw);
+      return {
+        gasUrl: typeof parsed.gasUrl === 'string' && parsed.gasUrl.trim() ? parsed.gasUrl.trim() : DEFAULT_GAS_URL,
+        apiToken: typeof parsed.apiToken === 'string' && parsed.apiToken.trim() ? parsed.apiToken.trim() : DEFAULT_API_TOKEN,
+        salonTitle: typeof parsed.salonTitle === 'string' && parsed.salonTitle.trim() ? parsed.salonTitle.trim() : DEFAULT_SETTINGS.salonTitle,
+        staffPresets: Array.isArray(parsed.staffPresets) ? parsed.staffPresets.filter(Boolean) : [],
+        tagPresets: Array.isArray(parsed.tagPresets) && parsed.tagPresets.length ? parsed.tagPresets.map(normalizeTag).filter(Boolean) : DEFAULT_PRESET_TAGS.slice(),
+        clientPasscode: typeof parsed.clientPasscode === 'string' ? parsed.clientPasscode.trim() : '',
+        clientMode: Boolean(parsed.clientMode),
+        shareBaseUrl: typeof parsed.shareBaseUrl === 'string' ? parsed.shareBaseUrl.trim() : ''
+      };
+    } catch (_) {
+      return Object.assign({}, DEFAULT_SETTINGS);
+    }
+  }
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    } catch (_) {
+      showToast('設定の端末保存に失敗しました（プライベートブラウズ等）', 'error');
+    }
+  }
+
+  /* =========================================================
+   * IndexedDB Storage (Local Data & Cloud Cache)
+   * ========================================================= */
+  function openDB() {
+    return new Promise(function(resolve, reject) {
+      if (!window.indexedDB) {
+        reject(new Error('IndexedDBが使用できません'));
+        return;
+      }
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = function(e) {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = function() { resolve(req.result); };
+      req.onerror = function() { reject(req.error || new Error('DBオープン失敗')); };
+    });
+  }
+
+  async function dbGetAllStyles() {
+    try {
+      const db = await openDB();
+      return await new Promise(function(resolve, reject) {
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = function() {
+          const list = Array.isArray(req.result) ? req.result : [];
+          list.sort(function(a, b) {
+            return String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || ''));
+          });
+          resolve(list);
+        };
+        req.onerror = function() { reject(req.error); };
+      });
+    } catch (_) {
+      return [];
+    }
+  }
+
+  async function dbPutStyle(item) {
+    try {
+      const db = await openDB();
+      return await new Promise(function(resolve, reject) {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(item);
+        tx.oncomplete = function() { resolve(true); };
+        tx.onerror = function() { reject(tx.error); };
+      });
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function dbDeleteStyle(id) {
+    try {
+      const db = await openDB();
+      return await new Promise(function(resolve, reject) {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = function() { resolve(true); };
+        tx.onerror = function() { reject(tx.error); };
+      });
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function dbReplaceAllStyles(items) {
+    try {
+      const db = await openDB();
+      return await new Promise(function(resolve, reject) {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.clear();
+        for (let i = 0; i < items.length; i++) {
+          store.put(items[i]);
+        }
+        tx.oncomplete = function() { resolve(true); };
+        tx.onerror = function() { reject(tx.error); };
+      });
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /* =========================================================
+   * GAS Cloud API Communication
+   * ========================================================= */
+  async function gasGetList() {
+    const baseUrl = getActiveGasUrl();
+    if (!baseUrl) return null;
+    const sep = baseUrl.indexOf('?') === -1 ? '?' : '&';
+    const token = getActiveApiToken();
+    const url = baseUrl + sep + 'action=list' + (token ? '&token=' + encodeURIComponent(token) : '') + '&_ts=' + Date.now();
+    const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !data.ok) {
+      throw new Error((data && data.error) ? data.error : 'GAS応答エラー');
+    }
+    return Array.isArray(data.items) ? data.items : [];
+  }
+
+  async function gasPostAction(action, bodyObj) {
+    const baseUrl = getActiveGasUrl();
+    if (!baseUrl) return null;
+    const payload = Object.assign({ action: action }, bodyObj || {});
+    const token = getActiveApiToken();
+    if (token) payload.token = token;
+
+    // CORSプリフライト回避のため text/plain で送信
+    const res = await fetch(baseUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (!data || !data.ok) {
+      throw new Error((data && data.error) ? data.error : 'GAS保存エラー');
+    }
+    return data;
+  }
+
+  async function syncFromCloud(showNotify) {
+    const baseUrl = getActiveGasUrl();
+    if (!baseUrl) {
+      setSyncBadge('', '💾 ローカル保存');
+      return;
+    }
+    setSyncBadge('syncing', '↻ 同期中...');
+    try {
+      const items = await gasGetList();
+      allStyles = normalizeStyleList(items);
+      await dbReplaceAllStyles(allStyles);
+      renderAll();
+      setSyncBadge('cloud', '☁️ クラウド同期済');
+      if (showNotify) showToast('クラウドから最新データを同期しました', 'success');
+    } catch (err) {
+      setSyncBadge('error', '⚠ 同期失敗（キャッシュ表示）');
+      if (showNotify) showToast('同期に失敗しました: ' + err.message, 'error');
+    }
+  }
+
+  function normalizeStyleItem(raw) {
+    const r = raw || {};
+    const imgs = Array.isArray(r.images) ? r.images.map(function(img) {
+      if (typeof img === 'string') return { fileId: '', url: img };
+      return {
+        fileId: img && img.fileId ? String(img.fileId) : '',
+        url: img && img.url ? String(img.url) : '',
+        dataUrl: img && img.dataUrl ? String(img.dataUrl) : ''
+      };
+    }).filter(function(img) { return Boolean(img.dataUrl || img.url); }) : [];
+
+    return {
+      id: String(r.id || ('st_' + Date.now() + '_' + Math.floor(Math.random() * 10000))),
+      styleName: String(r.styleName || '名称未設定').trim(),
+      staff: String(r.staff || '未設定').trim(),
+      bleachCount: String(r.bleachCount || 'なし').trim(),
+      tags: uniqueList((Array.isArray(r.tags) ? r.tags : []).map(normalizeTag).filter(Boolean)),
+      memo: String(r.memo || '').trim(),
+      images: imgs,
+      createdAt: String(r.createdAt || new Date().toISOString()),
+      updatedAt: String(r.updatedAt || r.createdAt || new Date().toISOString())
+    };
+  }
+
+  function normalizeStyleList(list) {
+    return (Array.isArray(list) ? list : [])
+      .map(normalizeStyleItem)
+      .sort(function(a, b) {
+        return String(b.updatedAt || b.createdAt).localeCompare(String(a.updatedAt || a.createdAt));
+      });
+  }
+
+  /* =========================================================
+   * Image Compression (Canvas)
+   * ========================================================= */
+  function compressImageFile(file, maxSide, quality) {
+    return new Promise(function(resolve, reject) {
+      const objectUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function() {
+        try {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) {
+              h = Math.round(h * (maxSide / w));
+              w = maxSide;
+            } else {
+              w = Math.round(w * (maxSide / h));
+              h = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#111111';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          const sizeKB = Math.round((dataUrl.length * 3 / 4) / 1024);
+          URL.revokeObjectURL(objectUrl);
+          resolve({ dataUrl: dataUrl, sizeKB: sizeKB });
+        } catch (err) {
+          URL.revokeObjectURL(objectUrl);
+          reject(err);
+        }
+      };
+      img.onerror = function() {
+        URL.revokeObjectURL(objectUrl);
+        reject(new Error('画像の読み込みに失敗しました'));
+      };
+      img.src = objectUrl;
+    });
+  }
+
+  /* =========================================================
+   * Rendering
+   * ========================================================= */
+  function applyBrandAndModeUI() {
+    const title = settings.salonTitle || DEFAULT_SETTINGS.salonTitle;
+    $('brandTitle').textContent = title;
+    document.title = title;
+    const initials = title.replace(/[^a-zA-Z0-9]/g, '').slice(0, 2).toUpperCase() || 'SB';
+    $('brandMark').textContent = initials;
+
+    const btn = $('btnClientMode');
+    if (settings.clientMode) {
+      document.body.classList.add('client-mode');
+      btn.className = 'btn btn-client-active';
+      btn.textContent = '🔒 お客様モード中';
+    } else {
+      document.body.classList.remove('client-mode');
+      btn.className = 'btn btn-secondary';
+      btn.textContent = '👁 お客様モード';
+    }
+  }
+
+  function getStaffCandidates() {
+    const fromStyles = allStyles.map(function(s) { return s.staff; }).filter(Boolean);
+    return uniqueList(settings.staffPresets.concat(fromStyles));
+  }
+
+  function renderStaffFilter() {
+    const select = $('filterStaff');
+    const prev = filterState.staff;
+    const staffs = getStaffCandidates();
+    let html = '<option value="">担当：すべて</option>';
+    for (let i = 0; i < staffs.length; i++) {
+      const s = staffs[i];
+      html += '<option value="' + escapeHtml(s) + '"' + (s === prev ? ' selected' : '') + '>' + escapeHtml(s) + '</option>';
+    }
+    select.innerHTML = html;
+  }
+
+  function renderTagBar() {
+    const counts = {};
+    for (let i = 0; i < allStyles.length; i++) {
+      const tags = allStyles[i].tags || [];
+      for (let j = 0; j < tags.length; j++) {
+        counts[tags[j]] = (counts[tags[j]] || 0) + 1;
+      }
+    }
+
+    const usedTags = Object.keys(counts).sort(function(a, b) {
+      if (counts[b] !== counts[a]) return counts[b] - counts[a];
+      return a.localeCompare(b, 'ja');
+    });
+
+    // 登録済みのタグを優先し、後ろに未登録の定番タグを並べる
+    const combined = uniqueList(usedTags.concat(settings.tagPresets));
+    const bar = $('tagBar');
+    bar.className = 'tag-chips-scroll' + (filterState.tagBarExpanded ? ' expanded' : '');
+
+    let html = '';
+    for (let k = 0; k < combined.length; k++) {
+      const tag = combined[k];
+      const c = counts[tag] || 0;
+      const isSelected = filterState.tags.indexOf(tag) !== -1;
+      html += '<button type="button" class="tag-chip' + (isSelected ? ' selected' : '') + '" data-tag="' + escapeHtml(tag) + '">'
+        + '<span>' + escapeHtml(tag) + '</span>'
+        + (c > 0 ? '<span class="tag-count">(' + c + ')</span>' : '')
+        + '</button>';
+    }
+    bar.innerHTML = html;
+
+    const btnMode = $('btnTagMatchMode');
+    btnMode.textContent = filterState.tagMode === 'AND' ? '複数タグ：すべて含む (AND)' : '複数タグ：いずれか (OR)';
+    btnMode.classList.toggle('active', filterState.tags.length > 1);
+  }
+
+  function computeFilteredStyles() {
+    const q = filterState.query.trim().toLowerCase();
+    const staff = filterState.staff;
+    const bleach = filterState.bleach;
+    const selectedTags = filterState.tags;
+    const tagMode = filterState.tagMode;
+
+    filteredStyles = allStyles.filter(function(item) {
+      if (staff && item.staff !== staff) return false;
+      if (bleach) {
+        if (bleach === '__any__') {
+          if (item.bleachCount === 'なし') return false;
+        } else if (item.bleachCount !== bleach) {
+          return false;
+        }
+      }
+      if (selectedTags.length > 0) {
+        const itemTags = item.tags || [];
+        if (tagMode === 'AND') {
+          for (let i = 0; i < selectedTags.length; i++) {
+            if (itemTags.indexOf(selectedTags[i]) === -1) return false;
+          }
+        } else {
+          let hit = false;
+          for (let i = 0; i < selectedTags.length; i++) {
+            if (itemTags.indexOf(selectedTags[i]) !== -1) {
+              hit = true;
+              break;
+            }
+          }
+          if (!hit) return false;
+        }
+      }
+      if (q) {
+        const hay = [
+          item.styleName,
+          item.staff,
+          item.bleachCount,
+          (item.tags || []).join(' '),
+          settings.clientMode ? '' : item.memo
+        ].join(' ').toLowerCase();
+        // スペース区切りの複数ワードAND検索
+        const words = q.split(/\s+/).filter(Boolean);
+        for (let w = 0; w < words.length; w++) {
+          if (hay.indexOf(words[w]) === -1) return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  function renderGrid() {
+    computeFilteredStyles();
+
+    const grid = $('styleGrid');
+    const empty = $('emptyState');
+    const countEl = $('resultsCount');
+    const activeEl = $('activeFilters');
+
+    countEl.textContent = filteredStyles.length + '件 / 全' + allStyles.length + '件';
+
+    const badges = [];
+    if (filterState.query.trim()) badges.push('検索: ' + filterState.query.trim());
+    if (filterState.staff) badges.push('担当: ' + filterState.staff);
+    if (filterState.bleach) badges.push('ブリーチ: ' + (filterState.bleach === '__any__' ? 'あり' : filterState.bleach));
+    for (let t = 0; t < filterState.tags.length; t++) badges.push(filterState.tags[t]);
+
+    if (badges.length > 0) {
+      activeEl.innerHTML = badges.map(function(b) {
+        return '<span class="card-tag-mini">' + escapeHtml(b) + '</span>';
+      }).join('') + ' <button type="button" class="reset-link" id="btnInlineReset">条件クリア</button>';
+      const inlineBtn = $('btnInlineReset');
+      if (inlineBtn) inlineBtn.addEventListener('click', resetFilters);
+    } else {
+      activeEl.innerHTML = '';
+    }
+
+    if (filteredStyles.length === 0) {
+      grid.innerHTML = '';
+      empty.style.display = 'block';
+      if (allStyles.length > 0) {
+        $('emptyTitle').textContent = '条件に一致するスタイルが見つかりません';
+        $('emptyDesc').textContent = '選択中の #タグ や検索条件を少し減らして試してみてください。';
+        $('btnEmptyAdd').style.display = 'none';
+      } else {
+        $('emptyTitle').textContent = 'まだスタイルが登録されていません';
+        $('emptyDesc').textContent = '「＋ スタイル登録」から写真と #タグ を追加して、お店専用のスタイルブックを作りましょう。';
+        $('btnEmptyAdd').style.display = '';
+      }
+      return;
+    }
+
+    empty.style.display = 'none';
+    let html = '';
+    for (let i = 0; i < filteredStyles.length; i++) {
+      const item = filteredStyles[i];
+      const cover = item.images && item.images.length ? item.images[0] : null;
+      const coverSrc = getImageSrc(cover);
+      const coverFid = cover && cover.fileId ? cover.fileId : '';
+      const photoCount = item.images ? item.images.length : 0;
+      const hasBleach = item.bleachCount && item.bleachCount !== 'なし';
+      const showTags = (item.tags || []).slice(0, 3);
+      const extraTags = (item.tags || []).length - showTags.length;
+
+      html += '<article class="style-card" data-id="' + escapeHtml(item.id) + '" tabindex="0">'
+        + '<div class="card-media">'
+        + (coverSrc
+            ? '<img src="' + escapeHtml(coverSrc) + '" data-fileid="' + escapeHtml(coverFid) + '" onerror="window.__handleDriveImgError(this)" loading="lazy" alt="' + escapeHtml(item.styleName) + '">'
+            : '<div class="card-placeholder"><span>📷</span><span>No Image</span></div>')
+        + '<div class="card-badges-top">'
+        + '<span class="bleach-badge' + (hasBleach ? ' has-bleach' : '') + '">ブリーチ ' + escapeHtml(item.bleachCount) + '</span>'
+        + (photoCount > 1 ? '<span class="photo-count-badge">📷 ' + photoCount + '</span>' : '')
+        + '</div>'
+        + '</div>'
+        + '<div class="card-body">'
+        + '<div class="card-title">' + escapeHtml(item.styleName) + '</div>'
+        + '<div class="card-staff">✂️ 担当：' + escapeHtml(item.staff) + '</div>'
+        + '<div class="card-tags">'
+        + showTags.map(function(tg) { return '<span class="card-tag-mini">' + escapeHtml(tg) + '</span>'; }).join('')
+        + (extraTags > 0 ? '<span class="card-tag-mini">+' + extraTags + '</span>' : '')
+        + '</div>'
+        + '</div>'
+        + '</article>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function renderAll() {
+    applyBrandAndModeUI();
+    renderStaffFilter();
+    renderTagBar();
+    renderGrid();
+  }
+
+  function resetFilters() {
+    filterState.query = '';
+    filterState.staff = '';
+    filterState.bleach = '';
+    filterState.tags = [];
+    $('searchInput').value = '';
+    $('btnClearSearch').classList.remove('visible');
+    $('filterStaff').value = '';
+    $('filterBleach').value = '';
+    renderTagBar();
+    renderGrid();
+  }
+
+  /* =========================================================
+   * Detail View (Electronic Style Book)
+   * ========================================================= */
+  function openDetail(styleId) {
+    const item = allStyles.find(function(s) { return s.id === styleId; });
+    if (!item) return;
+    detailState.styleId = styleId;
+    detailState.photoIndex = 0;
+    renderDetailModal();
+    $('detailModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDetail() {
+    $('detailModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function renderDetailModal() {
+    const item = allStyles.find(function(s) { return s.id === detailState.styleId; });
+    if (!item) {
+      closeDetail();
+      return;
+    }
+
+    const imgs = item.images || [];
+    if (detailState.photoIndex >= imgs.length) detailState.photoIndex = 0;
+    if (detailState.photoIndex < 0) detailState.photoIndex = Math.max(0, imgs.length - 1);
+
+    $('detailHeaderTitle').textContent = item.styleName;
+    $('detailStyleName').textContent = item.styleName;
+    $('detailStaff').textContent = item.staff || '-';
+    $('detailBleach').textContent = item.bleachCount || 'なし';
+
+    const mainImg = $('detailMainImg');
+    if (imgs.length > 0) {
+      const cur = imgs[detailState.photoIndex];
+      mainImg.removeAttribute('data-fallback-step');
+      mainImg.setAttribute('data-fileid', cur.fileId || '');
+      mainImg.src = getImageSrc(cur);
+      mainImg.style.display = 'block';
+      $('galleryCounter').textContent = (detailState.photoIndex + 1) + ' / ' + imgs.length;
+    } else {
+      mainImg.src = '';
+      mainImg.style.display = 'none';
+      $('galleryCounter').textContent = '0 / 0';
+    }
+
+    $('btnGalleryPrev').style.display = imgs.length > 1 ? 'flex' : 'none';
+    $('btnGalleryNext').style.display = imgs.length > 1 ? 'flex' : 'none';
+
+    const strip = $('detailThumbStrip');
+    if (imgs.length > 1) {
+      strip.innerHTML = imgs.map(function(img, idx) {
+        return '<button type="button" class="thumb-btn' + (idx === detailState.photoIndex ? ' active' : '') + '" data-idx="' + idx + '">'
+          + '<img src="' + escapeHtml(getImageSrc(img)) + '" data-fileid="' + escapeHtml(img.fileId || '') + '" onerror="window.__handleDriveImgError(this)" alt="写真' + (idx + 1) + '">'
+          + '</button>';
+      }).join('');
+      strip.style.display = 'flex';
+    } else {
+      strip.innerHTML = '';
+      strip.style.display = 'none';
+    }
+
+    const tagsEl = $('detailTags');
+    if (item.tags && item.tags.length > 0) {
+      tagsEl.innerHTML = item.tags.map(function(t) {
+        return '<button type="button" class="detail-tag-btn" data-tag="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>';
+      }).join('');
+    } else {
+      tagsEl.innerHTML = '<span style="font-size:13px; color:var(--text-muted);">タグなし</span>';
+    }
+
+    const memoWrap = $('detailMemoWrap');
+    const memoText = $('detailMemo');
+    if (item.memo) {
+      memoText.textContent = item.memo;
+      memoWrap.style.display = '';
+    } else {
+      memoText.textContent = '（メモ未入力）';
+      memoWrap.style.display = '';
+    }
+
+    // 電子ブックのページ位置（現在の絞り込みリスト内）
+    const listIdx = filteredStyles.findIndex(function(s) { return s.id === item.id; });
+    const total = filteredStyles.length;
+    if (listIdx !== -1 && total > 1) {
+      $('detailBookPos').textContent = (listIdx + 1) + ' / ' + total + ' スタイル';
+      $('btnPrevStyle').disabled = false;
+      $('btnNextStyle').disabled = false;
+    } else {
+      $('detailBookPos').textContent = total > 0 ? '1 / ' + total : '-';
+      $('btnPrevStyle').disabled = total <= 1;
+      $('btnNextStyle').disabled = total <= 1;
+    }
+  }
+
+  function stepGalleryPhoto(delta) {
+    const item = allStyles.find(function(s) { return s.id === detailState.styleId; });
+    if (!item || !item.images || item.images.length <= 1) return;
+    detailState.photoIndex = (detailState.photoIndex + delta + item.images.length) % item.images.length;
+    renderDetailModal();
+    if ($('lightbox').classList.contains('open')) {
+      syncLightboxImage();
+    }
+  }
+
+  function stepDetailStyle(delta) {
+    if (filteredStyles.length <= 1) return;
+    const idx = filteredStyles.findIndex(function(s) { return s.id === detailState.styleId; });
+    if (idx === -1) return;
+    const nextIdx = (idx + delta + filteredStyles.length) % filteredStyles.length;
+    detailState.styleId = filteredStyles[nextIdx].id;
+    detailState.photoIndex = 0;
+    renderDetailModal();
+  }
+
+  function openLightbox() {
+    const item = allStyles.find(function(s) { return s.id === detailState.styleId; });
+    if (!item || !item.images || item.images.length === 0) return;
+    syncLightboxImage();
+    $('lightbox').classList.add('open');
+  }
+
+  function syncLightboxImage() {
+    const item = allStyles.find(function(s) { return s.id === detailState.styleId; });
+    if (!item || !item.images || item.images.length === 0) return;
+    const cur = item.images[detailState.photoIndex];
+    const lbImg = $('lightboxImg');
+    lbImg.removeAttribute('data-fallback-step');
+    lbImg.setAttribute('data-fileid', cur.fileId || '');
+    lbImg.src = getImageSrc(cur);
+    $('lightboxCounter').textContent = (detailState.photoIndex + 1) + ' / ' + item.images.length;
+    const multi = item.images.length > 1;
+    $('btnLightboxPrev').style.visibility = multi ? 'visible' : 'hidden';
+    $('btnLightboxNext').style.visibility = multi ? 'visible' : 'hidden';
+  }
+
+  /* =========================================================
+   * Create / Edit Form Modal
+   * ========================================================= */
+  function openStyleForm(editItem) {
+    if (settings.clientMode) {
+      showToast('お客様モード中は登録・編集できません', 'error');
+      return;
+    }
+    const isEdit = Boolean(editItem);
+    $('formModalTitle').textContent = isEdit ? 'スタイル編集' : 'スタイル新規登録';
+    $('editId').value = isEdit ? editItem.id : '';
+    $('inputStyleName').value = isEdit ? editItem.styleName : '';
+    $('inputStaff').value = isEdit ? editItem.staff : '';
+    $('inputMemo').value = isEdit ? (editItem.memo || '') : '';
+    $('inputCustomTag').value = '';
+
+    formBleach = isEdit ? (editItem.bleachCount || 'なし') : 'なし';
+    formTags = isEdit ? (editItem.tags || []).slice() : [];
+    formPhotos = isEdit ? (editItem.images || []).map(function(img) {
+      return { fileId: img.fileId || '', url: img.url || '', dataUrl: img.dataUrl || '' };
+    }) : [];
+
+    renderFormBleachPills();
+    renderFormStaffQuick();
+    renderFormTags();
+    renderFormPhotos();
+
+    $('formModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeStyleForm() {
+    $('formModal').classList.remove('open');
+    if (!$('detailModal').classList.contains('open')) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function renderFormBleachPills() {
+    const pills = $('bleachPills').querySelectorAll('.select-pill');
+    for (let i = 0; i < pills.length; i++) {
+      pills[i].classList.toggle('active', pills[i].getAttribute('data-bleach') === formBleach);
+    }
+  }
+
+  function renderFormStaffQuick() {
+    const staffs = getStaffCandidates();
+    const wrap = $('staffQuickList');
+    if (staffs.length === 0) {
+      wrap.innerHTML = '';
+      return;
+    }
+    wrap.innerHTML = staffs.map(function(s) {
+      return '<button type="button" class="quick-chip" data-staff="' + escapeHtml(s) + '">' + escapeHtml(s) + '</button>';
+    }).join('');
+  }
+
+  function renderFormTags() {
+    const selectedWrap = $('selectedFormTags');
+    if (formTags.length === 0) {
+      selectedWrap.innerHTML = '<span style="font-size:12px; color:var(--text-muted);">未選択（下の定番タグをタップ、または入力して追加）</span>';
+    } else {
+      selectedWrap.innerHTML = formTags.map(function(t) {
+        return '<span class="editable-tag"><span>' + escapeHtml(t) + '</span>'
+          + '<button type="button" data-remove-tag="' + escapeHtml(t) + '" aria-label="削除">×</button></span>';
+      }).join('');
+    }
+
+    const presets = uniqueList(settings.tagPresets.concat(formTags));
+    const presetWrap = $('presetTagPills');
+    presetWrap.innerHTML = presets.map(function(t) {
+      const active = formTags.indexOf(t) !== -1;
+      return '<button type="button" class="select-pill' + (active ? ' active' : '') + '" data-preset-tag="' + escapeHtml(t) + '">' + escapeHtml(t) + '</button>';
+    }).join('');
+  }
+
+  function addCustomTagsFromInput() {
+    const input = $('inputCustomTag');
+    const raw = input.value.trim();
+    if (!raw) return;
+    const parts = raw.split(/[\s,、]+/).map(normalizeTag).filter(Boolean);
+    if (parts.length > 0) {
+      formTags = uniqueList(formTags.concat(parts));
+      renderFormTags();
+    }
+    input.value = '';
+  }
+
+  function renderFormPhotos() {
+    $('photoLimitText').textContent = formPhotos.length + ' / ' + MAX_PHOTOS + '枚';
+    const grid = $('uploadPreviewGrid');
+    if (formPhotos.length === 0) {
+      grid.innerHTML = '';
+      return;
+    }
+    grid.innerHTML = formPhotos.map(function(p, idx) {
+      const src = getImageSrc(p);
+      return '<div class="preview-item' + (idx === 0 ? ' is-cover' : '') + '">'
+        + '<img class="preview-thumb" src="' + escapeHtml(src) + '" data-fileid="' + escapeHtml(p.fileId || '') + '" onerror="window.__handleDriveImgError(this)" alt="写真' + (idx + 1) + '">'
+        + (idx === 0 ? '<span class="cover-tag">表紙</span>' : '')
+        + '<div class="preview-controls">'
+        + (idx > 0 ? '<button type="button" class="mini-btn" data-photo-act="cover" data-idx="' + idx + '">表紙へ</button>' : '<span style="font-size:10px; color:var(--text-muted); padding:0 4px;">' + (p.sizeKB ? p.sizeKB + 'KB' : '保存済') + '</span>')
+        + '<button type="button" class="mini-btn del" data-photo-act="del" data-idx="' + idx + '">削除</button>'
+        + '</div>'
+        + '</div>';
+    }).join('');
+  }
+
+  async function handlePhotoFilesSelected(fileList) {
+    const files = Array.from(fileList || []);
+    if (files.length === 0) return;
+
+    const remain = MAX_PHOTOS - formPhotos.length;
+    if (remain <= 0) {
+      showToast('写真は最大' + MAX_PHOTOS + '枚までです', 'error');
+      return;
+    }
+
+    const targets = files.slice(0, remain);
+    if (files.length > remain) {
+      showToast('上限(' + MAX_PHOTOS + '枚)のため先頭' + remain + '枚を追加します');
+    }
+
+    setLoading(true, '写真を軽量圧縮中...');
+    try {
+      for (let i = 0; i < targets.length; i++) {
+        const compressed = await compressImageFile(targets[i], 1080, 0.78);
+        formPhotos.push({
+          fileId: '',
+          url: '',
+          dataUrl: compressed.dataUrl,
+          sizeKB: compressed.sizeKB
+        });
+      }
+      renderFormPhotos();
+    } catch (err) {
+      showToast('写真の処理に失敗しました: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+      $('photoFileInput').value = '';
+    }
+  }
+
+  async function handleSaveStyle() {
+    addCustomTagsFromInput();
+
+    const id = $('editId').value.trim();
+    const styleName = $('inputStyleName').value.trim();
+    const staff = $('inputStaff').value.trim();
+    const memo = $('inputMemo').value.trim();
+
+    if (formPhotos.length === 0) {
+      showToast('写真を1枚以上アップロードしてください', 'error');
+      return;
+    }
+    if (!styleName) {
+      showToast('スタイル名を入力してください', 'error');
+      $('inputStyleName').focus();
+      return;
+    }
+    if (!staff) {
+      showToast('担当スタッフ名を入力してください', 'error');
+      $('inputStaff').focus();
+      return;
+    }
+
+    // ブリーチありの場合は自動で補助してもいいが、押し付けず選択されたタグをそのまま保存
+    const now = new Date().toISOString();
+    const existing = id ? allStyles.find(function(s) { return s.id === id; }) : null;
+
+    const draftItem = {
+      id: id || ('st_' + Date.now() + '_' + Math.floor(Math.random() * 10000)),
+      styleName: styleName,
+      staff: staff,
+      bleachCount: formBleach,
+      tags: formTags.slice(),
+      memo: memo,
+      images: formPhotos.map(function(p) {
+        return { fileId: p.fileId || '', url: p.url || '', dataUrl: p.dataUrl || '' };
+      }),
+      createdAt: existing ? existing.createdAt : now,
+      updatedAt: now
+    };
+
+    const hasGas = Boolean(getActiveGasUrl());
+    setLoading(true, hasGas ? 'Googleドライブ＆シートへ保存中...' : '保存中...');
+
+    try {
+      let savedItem = draftItem;
+      if (hasGas) {
+        const res = await gasPostAction(id ? 'update' : 'create', { item: draftItem });
+        if (res && res.item) {
+          savedItem = normalizeStyleItem(res.item);
+        }
+        setSyncBadge('cloud', '☁️ クラウド同期済');
+      } else {
+        savedItem = normalizeStyleItem(draftItem);
+      }
+
+      await dbPutStyle(savedItem);
+
+      const idx = allStyles.findIndex(function(s) { return s.id === savedItem.id; });
+      if (idx !== -1) allStyles[idx] = savedItem;
+      else allStyles.unshift(savedItem);
+
+      allStyles = normalizeStyleList(allStyles);
+
+      // 担当スタッフ候補に未登録なら自動追加しておくと次回ラク
+      if (settings.staffPresets.indexOf(staff) === -1) {
+        settings.staffPresets.push(staff);
+        saveSettings();
+      }
+
+      renderAll();
+      closeStyleForm();
+      if ($('detailModal').classList.contains('open') && detailState.styleId === savedItem.id) {
+        renderDetailModal();
+      }
+      showToast(id ? 'スタイルを更新しました' : 'スタイルを登録しました', 'success');
+    } catch (err) {
+      showToast('保存に失敗しました: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleDeleteCurrentStyle() {
+    if (settings.clientMode) return;
+    const item = allStyles.find(function(s) { return s.id === detailState.styleId; });
+    if (!item) return;
+
+    const ok = window.confirm('「' + item.styleName + '」を削除しますか？\n（クラウド連携中はGoogleドライブの画像もゴミ箱へ移動します）');
+    if (!ok) return;
+
+    const hasGas = Boolean(getActiveGasUrl());
+    setLoading(true, hasGas ? 'クラウドから削除中...' : '削除中...');
+    try {
+      if (hasGas) {
+        await gasPostAction('delete', { id: item.id });
+      }
+      await dbDeleteStyle(item.id);
+      allStyles = allStyles.filter(function(s) { return s.id !== item.id; });
+      closeDetail();
+      renderAll();
+      showToast('スタイルを削除しました', 'success');
+    } catch (err) {
+      showToast('削除に失敗しました: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  /* =========================================================
+   * Client Mode Toggle
+   * ========================================================= */
+  function toggleClientMode() {
+    if (settings.clientMode) {
+      // 解除時にパスコードが設定されていれば確認
+      if (settings.clientPasscode) {
+        const entered = window.prompt('お客様モードを解除するパスコードを入力してください');
+        if (entered === null) return;
+        if (String(entered).trim() !== settings.clientPasscode) {
+          showToast('パスコードが一致しません', 'error');
+          return;
+        }
+      }
+      settings.clientMode = false;
+      saveSettings();
+      renderAll();
+      showToast('スタッフモードに戻しました');
+    } else {
+      settings.clientMode = true;
+      saveSettings();
+      renderAll();
+      showToast('お客様モードON（薬剤メモ・編集ボタンを非表示にしました）', 'success');
+    }
+  }
+
+  /* =========================================================
+   * Staff Share URL (Encode / Decode / Auto-Import)
+   * ========================================================= */
+  function encodeShareConfig(obj) {
+    const json = JSON.stringify(obj);
+    let binary = '';
+    if (window.TextEncoder) {
+      const bytes = new TextEncoder().encode(json);
+      for (let i = 0; i < bytes.length; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+    } else {
+      binary = unescape(encodeURIComponent(json));
+    }
+    return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+  }
+
+  function decodeShareConfig(encoded) {
+    let b64 = String(encoded || '').trim().replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4 !== 0) b64 += '=';
+    const binary = atob(b64);
+    let json = '';
+    if (window.TextDecoder) {
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      json = new TextDecoder().decode(bytes);
+    } else {
+      json = decodeURIComponent(escape(binary));
+    }
+    return JSON.parse(json);
+  }
+
+  function detectDefaultShareBaseUrl() {
+    if (window.location && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+      return window.location.origin + window.location.pathname;
+    }
+    return '';
+  }
+
+  function applyShareParamsFromUrl() {
+    try {
+      const searchParams = new URLSearchParams(window.location.search || '');
+      let cfgParam = searchParams.get('cfg');
+      let gasParam = searchParams.get('gas');
+      let tokenParam = searchParams.get('token');
+      let modeParam = searchParams.get('mode');
+
+      // ハッシュ経由（#cfg=...）にも対応
+      if (!cfgParam && !gasParam && window.location.hash && window.location.hash.length > 1) {
+        const hashParams = new URLSearchParams(window.location.hash.slice(1));
+        cfgParam = hashParams.get('cfg');
+        gasParam = hashParams.get('gas');
+        tokenParam = hashParams.get('token');
+        modeParam = hashParams.get('mode');
+      }
+
+      if (!cfgParam && !gasParam) return false;
+
+      let applied = false;
+      if (cfgParam) {
+        const data = decodeShareConfig(cfgParam);
+        if (data && typeof data === 'object') {
+          const g = data.g || data.gasUrl || '';
+          if (typeof g === 'string' && g.trim()) {
+            settings.gasUrl = g.trim();
+            applied = true;
+          }
+          if (typeof data.t === 'string' || typeof data.apiToken === 'string') {
+            settings.apiToken = String(data.t != null ? data.t : data.apiToken).trim();
+          }
+          if (typeof data.n === 'string' && data.n.trim()) {
+            settings.salonTitle = data.n.trim();
+          } else if (typeof data.salonTitle === 'string' && data.salonTitle.trim()) {
+            settings.salonTitle = data.salonTitle.trim();
+          }
+          if (Array.isArray(data.s)) {
+            settings.staffPresets = uniqueList(data.s.map(function(x) { return String(x || '').trim(); }).filter(Boolean));
+          } else if (Array.isArray(data.staffPresets)) {
+            settings.staffPresets = uniqueList(data.staffPresets.map(function(x) { return String(x || '').trim(); }).filter(Boolean));
+          }
+          if (Array.isArray(data.p) && data.p.length) {
+            settings.tagPresets = uniqueList(data.p.map(normalizeTag).filter(Boolean));
+          } else if (Array.isArray(data.tagPresets) && data.tagPresets.length) {
+            settings.tagPresets = uniqueList(data.tagPresets.map(normalizeTag).filter(Boolean));
+          }
+          if (typeof data.c === 'string') {
+            settings.clientPasscode = data.c.trim();
+          } else if (typeof data.clientPasscode === 'string') {
+            settings.clientPasscode = data.clientPasscode.trim();
+          }
+          if (data.m === 1 || data.m === true || data.clientMode === true) {
+            settings.clientMode = true;
+          } else if (data.m === 0 || data.m === false || data.clientMode === false) {
+            settings.clientMode = false;
+          }
+        }
+      } else if (gasParam) {
+        settings.gasUrl = String(gasParam).trim();
+        if (tokenParam != null) settings.apiToken = String(tokenParam).trim();
+        if (modeParam === 'client') settings.clientMode = true;
+        applied = Boolean(settings.gasUrl);
+      }
+
+      if (applied) {
+        saveSettings();
+        // アドレスバーから共有クエリを消去して見栄えと安全性を確保
+        if (window.history && window.history.replaceState) {
+          const cleanUrl = window.location.origin && window.location.origin !== 'null'
+            ? (window.location.origin + window.location.pathname)
+            : window.location.pathname;
+          try {
+            window.history.replaceState(null, '', cleanUrl);
+          } catch (_) {}
+        }
+      }
+      return applied;
+    } catch (_) {
+      showToast('共有URLの読み込みに失敗しました。URLが途中で切れていないか確認してください', 'error');
+      return false;
+    }
+  }
+
+  function buildShareUrlFromForm() {
+    const baseRaw = $('setShareBaseUrl').value.trim();
+    const gasUrl = $('setGasUrl').value.trim();
+    const apiToken = $('setApiToken').value.trim();
+    const includePresets = $('chkShareIncludePresets').checked;
+    const forceClient = $('chkShareClientMode').checked;
+
+    if (!gasUrl) {
+      return { url: '', warn: '先に上の「GAS ウェブアプリURL」を入力すると、スタッフ共有用URLが自動で発行されます。' };
+    }
+    if (!/^https?:\/\//i.test(baseRaw)) {
+      return { url: '', warn: 'ローカルファイル（file://）では他スタッフに開けません。GitHub Pages等で公開したURL（https://...）を上の「アプリの公開URL」に入力してください。' };
+    }
+
+    const baseClean = baseRaw.split('?')[0].split('#')[0];
+    const payload = { g: gasUrl };
+    if (apiToken) payload.t = apiToken;
+
+    if (includePresets) {
+      const title = $('setSalonTitle').value.trim();
+      const staffs = uniqueList($('setStaffPresets').value.split(/[\n,、]+/).map(function(s) { return s.trim(); }).filter(Boolean));
+      const tags = uniqueList($('setTagPresets').value.split(/[\n,、]+/).map(normalizeTag).filter(Boolean));
+      const pass = $('setClientPasscode').value.trim();
+      if (title && title !== DEFAULT_SETTINGS.salonTitle) payload.n = title;
+      if (staffs.length) payload.s = staffs;
+      if (tags.length) payload.p = tags;
+      if (pass) payload.c = pass;
+    }
+
+    if (forceClient) {
+      payload.m = 1;
+    }
+
+    const encoded = encodeShareConfig(payload);
+    const fullUrl = baseClean + '?cfg=' + encoded;
+    return { url: fullUrl, warn: '' };
+  }
+
+  function updateShareUrlPreview() {
+    const out = $('shareUrlOutput');
+    const warnEl = $('shareUrlWarn');
+    const lenEl = $('shareUrlLen');
+    if (!out) return;
+
+    const result = buildShareUrlFromForm();
+    out.value = result.url;
+    if (result.warn) {
+      warnEl.textContent = result.warn;
+      warnEl.classList.add('visible');
+    } else {
+      warnEl.textContent = '';
+      warnEl.classList.remove('visible');
+    }
+    lenEl.textContent = result.url ? (result.url.length + '文字') : '';
+  }
+
+  function persistCurrentSettingsQuietly() {
+    const newUrl = $('setGasUrl').value.trim();
+    const newToken = $('setApiToken').value.trim();
+    const newTitle = $('setSalonTitle').value.trim() || DEFAULT_SETTINGS.salonTitle;
+    const staffList = uniqueList($('setStaffPresets').value.split(/[\n,、]+/).map(function(s) { return s.trim(); }).filter(Boolean));
+    const tagList = uniqueList($('setTagPresets').value.split(/[\n,、]+/).map(normalizeTag).filter(Boolean));
+    const passcode = $('setClientPasscode').value.trim();
+    const shareBase = $('setShareBaseUrl').value.trim();
+
+    settings.gasUrl = newUrl;
+    settings.apiToken = newToken;
+    settings.salonTitle = newTitle;
+    settings.staffPresets = staffList;
+    settings.tagPresets = tagList.length > 0 ? tagList : DEFAULT_PRESET_TAGS.slice();
+    settings.clientPasscode = passcode;
+    settings.shareBaseUrl = shareBase;
+    saveSettings();
+    applyBrandAndModeUI();
+  }
+
+  async function copyTextSafe(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (_) {}
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return Boolean(ok);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function handleCopyShareUrl() {
+    const result = buildShareUrlFromForm();
+    if (!result.url) {
+      showToast(result.warn || '共有URLを作成できません', 'error');
+      return;
+    }
+    persistCurrentSettingsQuietly();
+    const copied = await copyTextSafe(result.url);
+    if (copied) {
+      showToast('スタッフ共有用URLをコピーしました！そのままLINE等に貼れます', 'success');
+    } else {
+      const out = $('shareUrlOutput');
+      out.focus();
+      out.select();
+      showToast('自動コピー非対応ブラウザのため、選択したURLを手動コピーしてください');
+    }
+  }
+
+  function handleShareViaLine() {
+    const result = buildShareUrlFromForm();
+    if (!result.url) {
+      showToast(result.warn || '共有URLを作成できません', 'error');
+      return;
+    }
+    persistCurrentSettingsQuietly();
+    const title = $('setSalonTitle').value.trim() || DEFAULT_SETTINGS.salonTitle;
+    const isClient = $('chkShareClientMode').checked;
+    const msg = isClient
+      ? ('【' + title + '（お客様閲覧用）】\n開くだけで自動で連携されます。\n' + result.url)
+      : ('【' + title + ' スタッフ共有リンク】\nこのURLを開くだけで自動設定＆同期されます！\nホーム画面に追加して使ってください。\n' + result.url);
+    const lineUrl = 'https://line.me/R/share?text=' + encodeURIComponent(msg);
+    window.open(lineUrl, '_blank', 'noopener');
+  }
+
+  /* =========================================================
+   * Settings & JSON Backup
+   * ========================================================= */
+  function openSettings() {
+    if (settings.clientMode) return;
+    $('setGasUrl').value = settings.gasUrl || '';
+    $('setApiToken').value = settings.apiToken || '';
+    $('setSalonTitle').value = settings.salonTitle || DEFAULT_SETTINGS.salonTitle;
+    $('setStaffPresets').value = (settings.staffPresets || []).join(', ');
+    $('setTagPresets').value = (settings.tagPresets || []).join(', ');
+    $('setClientPasscode').value = settings.clientPasscode || '';
+    $('setShareBaseUrl').value = detectDefaultShareBaseUrl() || settings.shareBaseUrl || '';
+    $('chkShareIncludePresets').checked = true;
+    $('chkShareClientMode').checked = false;
+    updateShareUrlPreview();
+    $('settingsModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeSettings() {
+    $('settingsModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  async function saveSettingsFromModal() {
+    const newUrl = $('setGasUrl').value.trim();
+    const newToken = $('setApiToken').value.trim();
+    const newTitle = $('setSalonTitle').value.trim() || DEFAULT_SETTINGS.salonTitle;
+    const staffList = uniqueList($('setStaffPresets').value.split(/[\n,、]+/).map(function(s) { return s.trim(); }).filter(Boolean));
+    const tagList = uniqueList($('setTagPresets').value.split(/[\n,、]+/).map(normalizeTag).filter(Boolean));
+    const passcode = $('setClientPasscode').value.trim();
+
+    const urlChanged = newUrl !== settings.gasUrl || newToken !== settings.apiToken;
+    settings.gasUrl = newUrl;
+    settings.apiToken = newToken;
+    settings.salonTitle = newTitle;
+    settings.staffPresets = staffList;
+    settings.tagPresets = tagList.length > 0 ? tagList : DEFAULT_PRESET_TAGS.slice();
+    settings.clientPasscode = passcode;
+    settings.shareBaseUrl = $('setShareBaseUrl').value.trim();
+
+    saveSettings();
+    renderAll();
+    closeSettings();
+    showToast('設定を保存しました', 'success');
+
+    if (newUrl && urlChanged) {
+      await syncFromCloud(true);
+    } else if (!newUrl) {
+      setSyncBadge('', '💾 ローカル保存');
+    }
+  }
+
+  async function testGasConnection() {
+    const url = $('setGasUrl').value.trim();
+    const token = $('setApiToken').value.trim();
+    if (!url) {
+      showToast('GASのウェブアプリURLを入力してください', 'error');
+      return;
+    }
+    setLoading(true, 'GAS接続テスト中...');
+    try {
+      const sep = url.indexOf('?') === -1 ? '?' : '&';
+      const pingUrl = url + sep + 'action=ping' + (token ? '&token=' + encodeURIComponent(token) : '') + '&_ts=' + Date.now();
+      const res = await fetch(pingUrl, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data || !data.ok) throw new Error((data && data.error) || '応答エラー');
+      showToast('接続OK！GASと正常に通信できました', 'success');
+    } catch (err) {
+      showToast('接続失敗: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function exportBackupJson() {
+    try {
+      const payload = {
+        app: 'mensjoy-stylebook',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        settings: {
+          salonTitle: settings.salonTitle,
+          staffPresets: settings.staffPresets,
+          tagPresets: settings.tagPresets
+        },
+        items: allStyles
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const now = new Date();
+      const ymd = String(now.getFullYear())
+        + String(now.getMonth() + 1).padStart(2, '0')
+        + String(now.getDate()).padStart(2, '0');
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mensjoy_stylebook_backup_' + ymd + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+      showToast('JSONバックアップを書き出しました', 'success');
+    } catch (err) {
+      showToast('書き出しに失敗しました: ' + err.message, 'error');
+    }
+  }
+
+  function handleImportJsonFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async function() {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : null);
+        if (!items) {
+          throw new Error('有効なスタイルブックのJSON形式ではありません。');
+        }
+        const ok = window.confirm(
+          items.length + '件のスタイルデータを読み込みます。\n'
+          + '現在の端末内キャッシュを上書きしてもよろしいですか？\n'
+          + '（※クラウド連携中の場合、GAS側シートは自動で書き換わりません）'
+        );
+        if (!ok) return;
+
+        const normalized = normalizeStyleList(items);
+        if (parsed.settings) {
+          if (Array.isArray(parsed.settings.staffPresets)) settings.staffPresets = uniqueList(parsed.settings.staffPresets);
+          if (Array.isArray(parsed.settings.tagPresets) && parsed.settings.tagPresets.length) {
+            settings.tagPresets = uniqueList(parsed.settings.tagPresets.map(normalizeTag).filter(Boolean));
+          }
+          saveSettings();
+        }
+        allStyles = normalized;
+        await dbReplaceAllStyles(allStyles);
+        renderAll();
+        closeSettings();
+        showToast(normalized.length + '件のデータを読み込みました', 'success');
+      } catch (err) {
+        showToast('JSON読み込みエラー: ' + err.message, 'error');
+      } finally {
+        $('importJsonInput').value = '';
+      }
+    };
+    reader.onerror = function() {
+      showToast('ファイルの読み込みに失敗しました', 'error');
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  /* =========================================================
+   * Event Binding & Swipe Handling
+   * ========================================================= */
+  function bindEvents() {
+    $('btnClientMode').addEventListener('click', toggleClientMode);
+    $('btnOpenForm').addEventListener('click', function() { openStyleForm(null); });
+    $('btnEmptyAdd').addEventListener('click', function() { openStyleForm(null); });
+    $('btnOpenSettings').addEventListener('click', openSettings);
+    $('btnSyncNow').addEventListener('click', function() {
+      if (!getActiveGasUrl()) {
+        showToast('設定画面からGAS URLを登録すると同期できます');
+        openSettings();
+        return;
+      }
+      syncFromCloud(true);
+    });
+
+    // Search & Filters
+    $('searchInput').addEventListener('input', function(e) {
+      filterState.query = e.target.value;
+      $('btnClearSearch').classList.toggle('visible', Boolean(filterState.query));
+      renderGrid();
+    });
+
+    $('btnClearSearch').addEventListener('click', function() {
+      filterState.query = '';
+      $('searchInput').value = '';
+      $('btnClearSearch').classList.remove('visible');
+      renderGrid();
+    });
+
+    $('filterStaff').addEventListener('change', function(e) {
+      filterState.staff = e.target.value;
+      renderGrid();
+    });
+
+    $('filterBleach').addEventListener('change', function(e) {
+      filterState.bleach = e.target.value;
+      renderGrid();
+    });
+
+    $('btnTagMatchMode').addEventListener('click', function() {
+      filterState.tagMode = filterState.tagMode === 'AND' ? 'OR' : 'AND';
+      renderTagBar();
+      renderGrid();
+    });
+
+    $('btnToggleTagExpand').addEventListener('click', function() {
+      filterState.tagBarExpanded = !filterState.tagBarExpanded;
+      $('btnToggleTagExpand').textContent = filterState.tagBarExpanded ? '1行に戻す ▴' : 'すべて展開 ▾';
+      renderTagBar();
+    });
+
+    $('btnResetFilters').addEventListener('click', resetFilters);
+
+    $('tagBar').addEventListener('click', function(e) {
+      const chip = e.target.closest('.tag-chip');
+      if (!chip) return;
+      const tag = chip.getAttribute('data-tag');
+      const idx = filterState.tags.indexOf(tag);
+      if (idx === -1) filterState.tags.push(tag);
+      else filterState.tags.splice(idx, 1);
+      renderTagBar();
+      renderGrid();
+    });
+
+    // Grid card click
+    $('styleGrid').addEventListener('click', function(e) {
+      const card = e.target.closest('.style-card');
+      if (!card) return;
+      openDetail(card.getAttribute('data-id'));
+    });
+
+    $('styleGrid').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.style-card');
+        if (!card) return;
+        e.preventDefault();
+        openDetail(card.getAttribute('data-id'));
+      }
+    });
+
+    // Detail Modal
+    $('btnCloseDetail').addEventListener('click', closeDetail);
+    $('detailModal').addEventListener('click', function(e) {
+      if (e.target === $('detailModal')) closeDetail();
+    });
+
+    $('btnGalleryPrev').addEventListener('click', function() { stepGalleryPhoto(-1); });
+    $('btnGalleryNext').addEventListener('click', function() { stepGalleryPhoto(1); });
+    $('btnPrevStyle').addEventListener('click', function() { stepDetailStyle(-1); });
+    $('btnNextStyle').addEventListener('click', function() { stepDetailStyle(1); });
+
+    $('detailThumbStrip').addEventListener('click', function(e) {
+      const btn = e.target.closest('.thumb-btn');
+      if (!btn) return;
+      detailState.photoIndex = parseInt(btn.getAttribute('data-idx') || '0', 10);
+      renderDetailModal();
+    });
+
+    $('detailTags').addEventListener('click', function(e) {
+      const btn = e.target.closest('.detail-tag-btn');
+      if (!btn) return;
+      const tag = btn.getAttribute('data-tag');
+      closeDetail();
+      filterState.tags = [tag];
+      renderTagBar();
+      renderGrid();
+      showToast(tag + ' で絞り込みました');
+    });
+
+    $('btnDetailEdit').addEventListener('click', function() {
+      const item = allStyles.find(function(s) { return s.id === detailState.styleId; });
+      if (item) openStyleForm(item);
+    });
+
+    $('btnDetailDelete').addEventListener('click', handleDeleteCurrentStyle);
+
+    // Gallery swipe & zoom
+    let touchStartX = 0;
+    let touchStartY = 0;
+    $('galleryStage').addEventListener('touchstart', function(e) {
+      if (!e.touches || !e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    $('galleryStage').addEventListener('touchend', function(e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        stepGalleryPhoto(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    $('detailMainImg').addEventListener('click', openLightbox);
+
+    // Lightbox
+    $('btnCloseLightbox').addEventListener('click', function() {
+      $('lightbox').classList.remove('open');
+    });
+    $('lightbox').addEventListener('click', function(e) {
+      if (e.target === $('lightbox') || e.target === $('lightboxImg')) {
+        $('lightbox').classList.remove('open');
+      }
+    });
+    $('btnLightboxPrev').addEventListener('click', function(e) {
+      e.stopPropagation();
+      stepGalleryPhoto(-1);
+    });
+    $('btnLightboxNext').addEventListener('click', function(e) {
+      e.stopPropagation();
+      stepGalleryPhoto(1);
+    });
+
+    // Form Modal
+    $('btnCloseForm').addEventListener('click', closeStyleForm);
+    $('btnCancelForm').addEventListener('click', closeStyleForm);
+    $('btnSaveStyle').addEventListener('click', handleSaveStyle);
+
+    $('uploadDropArea').addEventListener('click', function() {
+      $('photoFileInput').click();
+    });
+    $('photoFileInput').addEventListener('change', function(e) {
+      handlePhotoFilesSelected(e.target.files);
+    });
+
+    $('uploadPreviewGrid').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-photo-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-photo-act');
+      const idx = parseInt(btn.getAttribute('data-idx') || '0', 10);
+      if (act === 'del') {
+        formPhotos.splice(idx, 1);
+        renderFormPhotos();
+      } else if (act === 'cover' && idx > 0) {
+        const picked = formPhotos.splice(idx, 1)[0];
+        formPhotos.unshift(picked);
+        renderFormPhotos();
+      }
+    });
+
+    $('bleachPills').addEventListener('click', function(e) {
+      const pill = e.target.closest('.select-pill');
+      if (!pill) return;
+      formBleach = pill.getAttribute('data-bleach') || 'なし';
+      renderFormBleachPills();
+    });
+
+    $('staffQuickList').addEventListener('click', function(e) {
+      const chip = e.target.closest('.quick-chip');
+      if (!chip) return;
+      $('inputStaff').value = chip.getAttribute('data-staff') || '';
+    });
+
+    $('btnAddCustomTag').addEventListener('click', addCustomTagsFromInput);
+    $('inputCustomTag').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addCustomTagsFromInput();
+      }
+    });
+
+    $('selectedFormTags').addEventListener('click', function(e) {
+      const btn = e.target.closest('button[data-remove-tag]');
+      if (!btn) return;
+      const t = btn.getAttribute('data-remove-tag');
+      formTags = formTags.filter(function(x) { return x !== t; });
+      renderFormTags();
+    });
+
+    $('presetTagPills').addEventListener('click', function(e) {
+      const pill = e.target.closest('.select-pill');
+      if (!pill) return;
+      const t = pill.getAttribute('data-preset-tag');
+      const idx = formTags.indexOf(t);
+      if (idx === -1) formTags.push(t);
+      else formTags.splice(idx, 1);
+      renderFormTags();
+    });
+
+    // Settings Modal
+    $('btnCloseSettings').addEventListener('click', closeSettings);
+    $('btnCancelSettings').addEventListener('click', closeSettings);
+    $('btnSaveSettings').addEventListener('click', saveSettingsFromModal);
+    $('btnTestGas').addEventListener('click', testGasConnection);
+    $('btnCopyShareUrl').addEventListener('click', handleCopyShareUrl);
+    $('btnShareLine').addEventListener('click', handleShareViaLine);
+    [
+      'setGasUrl', 'setApiToken', 'setSalonTitle',
+      'setStaffPresets', 'setTagPresets', 'setClientPasscode', 'setShareBaseUrl'
+    ].forEach(function(id) {
+      $(id).addEventListener('input', updateShareUrlPreview);
+    });
+    $('chkShareIncludePresets').addEventListener('change', updateShareUrlPreview);
+    $('chkShareClientMode').addEventListener('change', updateShareUrlPreview);
+    $('btnForceSync').addEventListener('click', async function() {
+      const url = $('setGasUrl').value.trim();
+      if (!url) {
+        showToast('先にGAS URLを入力してください', 'error');
+        return;
+      }
+      settings.gasUrl = url;
+      settings.apiToken = $('setApiToken').value.trim();
+      saveSettings();
+      await syncFromCloud(true);
+    });
+    $('btnExportJson').addEventListener('click', exportBackupJson);
+    $('btnImportJson').addEventListener('click', function() {
+      $('importJsonInput').click();
+    });
+    $('importJsonInput').addEventListener('change', function(e) {
+      if (e.target.files && e.target.files[0]) {
+        handleImportJsonFile(e.target.files[0]);
+      }
+    });
+
+    // Escape key closes modals
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        if ($('lightbox').classList.contains('open')) {
+          $('lightbox').classList.remove('open');
+        } else if ($('formModal').classList.contains('open')) {
+          closeStyleForm();
+        } else if ($('settingsModal').classList.contains('open')) {
+          closeSettings();
+        } else if ($('detailModal').classList.contains('open')) {
+          closeDetail();
+        }
+      } else if ($('detailModal').classList.contains('open') && !$('formModal').classList.contains('open')) {
+        if (e.key === 'ArrowLeft') stepGalleryPhoto(-1);
+        if (e.key === 'ArrowRight') stepGalleryPhoto(1);
+      }
+    });
+  }
+
+  /* =========================================================
+   * Init
+   * ========================================================= */
+  async function init() {
+    const importedFromShareUrl = applyShareParamsFromUrl();
+    bindEvents();
+    applyBrandAndModeUI();
+    if (importedFromShareUrl) {
+      showToast('スタッフ共有設定を自動読み込みしました。同期します...', 'success');
+    }
+
+    // 1. まずローカルIndexedDBから即表示（体感ゼロ秒）
+    const cached = await dbGetAllStyles();
+    allStyles = normalizeStyleList(cached);
+    renderAll();
+
+    // 2. GAS URLが設定されていればバックグラウンドでクラウド最新同期
+    if (getActiveGasUrl()) {
+      await syncFromCloud(false);
+    } else {
+      setSyncBadge('', '💾 ローカル保存');
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
